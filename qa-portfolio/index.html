@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>이지민 | QA Engineer Portfolio - Case Study</title>
-<meta content="QA Engineer 이지민 포트폴리오. OTT QA, Web E2E Automation, 결제/계정/라이브/제휴 Case Study와 실제 검증 문서 예시." name="description"/>
+<meta content="QA Engineer 이지민 포트폴리오. OTT QA, Web E2E Automation, 결제/계정/제휴 Case Study와 실제 검증 문서 예시." name="description"/>
 <style>
       :root {
         --bg: #fcfcfb;
@@ -2888,6 +2888,39 @@
   .account-prep { padding-left: 0; }
   .design-handoff { margin-left: 0; }
 }
+
+#cases { border-top: 0; }
+@media print {
+  #cases .case-list > .case,
+  #cases .case-list > .more-case {
+    break-before: auto;
+    break-inside: avoid;
+    margin: 0 0 18px;
+    padding: 0;
+    border-top: 0;
+  }
+  body > footer { display: none; }
+  #cases .section-head { border-top: 0; margin-bottom: 12px; }
+  #cases #case-newarch { padding-top: 20px; }
+  #cases .case-title, #cases .more-case > summary { border-top: 0; }
+  #cases .case-title h3, #cases .more-case > summary h3 { font-size: 15pt; }
+  #cases .more-case > summary { padding-bottom: 8px; margin-bottom: 10px; }
+  #cases .case-title { margin-bottom: 10px; }
+  #cases .side-finds { margin-top: 10px; }
+  #cases .sf { padding: 10px; }
+  #cases .sf p, #cases .sf li { font-size: 8.5pt; line-height: 1.55; }
+  #cases .sf > b { font-size: 9pt; }
+  #cases .par { display: block; }
+  #cases .par .box { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; padding: 9px 11px; margin-bottom: 6px; break-inside: avoid; }
+  #cases .par .box .l { margin: 0; font-size: 8pt; }
+  #cases .par .box p { margin: 0; font-size: 8.5pt; line-height: 1.6; }
+  #case-commerce, #cases #case-wms, #cases #case-yongin { break-before: page; }
+  #case-yongin .axis { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  #case-yongin .ax { margin: 0; padding: 14px; break-inside: avoid; }
+  #case-yongin .ax-lead, #case-yongin .ax-stat { font-size: 9pt; line-height: 1.65; }
+  #case-yongin .ax-fig img { max-height: 65mm; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+  #case-yongin .ax-fig { margin: 10px 0 0; }
+}
 </style></head>
 <body>
 <!-- ===== 상단 고정 네비게이션 ===== -->
@@ -2898,7 +2931,7 @@
 </div>
 </nav>
 <main id="top">
-<div class="wrap print-cover"><strong>이지민 · QA Portfolio</strong><p></p><p style="font-size:9pt;color:#667085;margin-top:16px">웹에서 보시면 도식과 상세 자료를 더 편하게 확인할 수 있습니다.</p><p><a href="https://duo2208.github.io/resume/qa-portfolio/">웹 포트폴리오 보기 ↗</a> · duo2208.github.io/resume/qa-portfolio/</p></div>
+<div class="wrap print-cover"><strong>이지민<br>QA Portfolio</strong><p></p><p style="font-size:9pt;color:#667085;margin-top:16px">웹에서 보시면 도식과 상세 자료를 더 편하게 확인할 수 있습니다.</p><p><a href="https://duo2208.github.io/resume/qa-portfolio/">웹 포트폴리오 보기 ↗</a> · duo2208.github.io/resume/qa-portfolio/</p></div>
 <!-- ===== 01. 어떤 QA인가 : 말 대신 담당 범위로 ===== -->
 <!-- ===== 01. 어떤 QA인가 : 실제 검증 방식 ===== -->
 <section id="approach">
@@ -3081,11 +3114,9 @@
 <a href="#case-newarch">비교 검증·원인 분석</a>
 <a href="#case-commerce">덕키박스</a>
 <div class="toc-label">그 외 검증 경험</div>
-<a href="#case-account">계정·인증</a>
 <a href="#case-membership">A/B Experiment</a>
 
 <a href="#case-ncsoft">B2B Partnership</a>
-<a href="#case-live">Live / Player</a>
 <a href="#case-tv">Smart TV 멀티플랫폼</a>
 <div class="toc-label">다우기술</div>
 <a href="#case-wms">WMS 풀필먼트</a>
@@ -3103,7 +3134,7 @@
 <div class="side-finds commerce-cards">
 <div class="sf"><b>결제 이력과 상태 — 기존 로직에서 빠진 Apple 결제</b><p>PG에서 인앱 결제로 전환한 계정에 이전 상품 정보가 남아 있어 갱신 로직 점검을 제안했습니다. 별도로 Apple 결제 보류 상태의 화면 오류는 개발자 조사에서 PG 처리 분기로 진입하는 서버 문제로 확인돼 수정됐습니다.</p></div>
 <div class="sf"><b>해외 App Store 계정 — 기기마다 다른 구매 화면</b><p>같은 계정으로도 다른 기기에서는 재현되지 않는 구매 화면 문제에서 App Store 국가 설정과 해외 이용 이력을 확인해, 해외 App Store 계정과 관련된 현상으로 범위를 좁혔습니다.</p></div>
-<div class="sf"><b>샌드박스 테스트는 어디까지 신뢰할 수 있을까?</b><p>짧은 갱신 주기로 서버 반영 전에 다음 갱신이 발생해 구독 상태와 화면 표시가 어긋나는 현상을 확인했습니다. 구독 취소·갱신 차단을 조합한 상태도 실제 사용자 흐름에서 가능한지 검토했습니다.</p></div>
+<div class="sf"><b>샌드박스 테스트는 어디까지 신뢰할 수 있을까?</b><p>짧은 갱신 주기로 서버 반영 전에 다음 갱신이 발생해 구독 상태와 화면 표시가 어긋나는 현상을 확인했습니다. 구독 취소와 갱신 차단을 조합한 상태도 실제 사용자 흐름에서 가능한지 검토했습니다.</p></div>
 <div class="sf"><b>검수 준비 — 필요한 결제 상태를 직접 설정</b><p>갱신일까지 기다려야 하는 검수 제약을 공유하고, 백엔드와 멤버십 일정 조정을 논의한 뒤 관리자에서 만료일을 수정하는 테스트 기능을 요청했습니다.</p></div>
 </div>
 </article>
@@ -3115,7 +3146,7 @@
 </div>
 <span class="role-badge">Technical QA</span>
 </summary>
-<article class="case"><div class="side-finds commerce-cards"><div class="sf"><b>RN 전환 — 기존 동작과 데이터가 유지되는지 검증</b><p class="investigation-question"><strong>기능은 그대로인데 구현이 바뀌는 리빌드에서, QA는 무엇을 확인해야 할까?</strong></p><ul><li>상용 버전의 프로필 이미지 목록과 API 요청을 대조해 조회 개수 파라미터 누락을 확인했습니다.</li><li>네트워크 단절·복구 문제는 상용에서도 재현해 RN 전환 이슈와 구분했습니다.</li><li>삭제·로그아웃의 미동작을 공통 모달 문제로 묶고, 개발자와 수정 범위를 확인해 관련 검수를 수정 후 빌드로 조정했습니다.</li></ul></div><div class="sf" id="case-technical"><b>기기 성능 — 재현 조건과 지표로 원인 추적</b><p class="investigation-question">배포 일정이 촉박할 때, 우선순위가 낮은 성능 문제의 개선 필요성을 어떻게 설득할까?</p><ul><li>우선순위가 낮았던 스크롤 지연·발열 문제를 개선 과제로 논의할 수 있도록, 기기별 재현 조건과 성능 지표를 수집했습니다.</li><li>60Hz·120Hz 기기의 동작과 gfxinfo·Janky Frames·Pipeline을 비교해 GPU 병목 가능성을 배제하고, 이미지 반복 재디코드로 원인을 좁혔습니다.</li><li>분석 근거를 개발팀에 전달하고, 수정 전후 동일 조건에서 스크롤 지연과 발열의 개선 여부를 검증했습니다.</li></ul></div></div></article>
+<article class="case"><div class="side-finds commerce-cards"><div class="sf"><b>RN 전환 — 기존 동작과 데이터가 유지되는지 검증</b><p class="investigation-question"><strong>기능은 그대로인데 구현이 바뀌는 리빌드에서, QA는 무엇을 확인해야 할까?</strong></p><ul><li>상용 버전의 프로필 이미지 목록과 API 요청을 대조해 조회 개수 파라미터 누락을 확인했습니다.</li><li>네트워크 단절과 복구 문제는 상용에서도 재현해 RN 전환 이슈와 구분했습니다.</li><li>삭제와 로그아웃이 동작하지 않는 문제을 공통 모달 문제로 묶고, 개발자와 수정 범위를 확인해 관련 검수를 수정 후 빌드로 조정했습니다.</li></ul></div><div class="sf" id="case-technical"><b>기기 성능 — 재현 조건과 지표로 원인 추적</b><p class="investigation-question">배포 일정이 촉박할 때, 우선순위가 낮은 성능 문제의 개선 필요성을 어떻게 설득할까?</p><ul><li>우선순위가 낮았던 스크롤 지연과 발열 문제를 개선 과제로 논의할 수 있도록, 기기별 재현 조건과 성능 지표를 수집했습니다.</li><li>60Hz와 120Hz 기기의 동작을 비교하고 gfxinfo, Janky Frames, Pipeline 지표를 분석해 GPU 병목 가능성을 배제하고, 이미지 반복 재디코드로 원인을 좁혔습니다.</li><li>분석 근거를 개발팀에 전달하고, 수정 전후 동일 조건에서 스크롤 지연과 발열의 개선 여부를 검증했습니다.</li></ul></div></div></article>
 </details>
 <article class="case" id="case-commerce">
 <div class="case-title">
@@ -3125,9 +3156,8 @@
 </div>
 <span class="role-badge">Commerce QA</span>
 </div>
-<div class="par"><div class="box problem"><div class="l">PROBLEM</div><p>OTT 멤버십과 굿즈 정기구독을 처음 결합한 상품으로, 구독 해지가 주문·배송·모집 정원에 미치는 영향을 함께 확인해야 했습니다.</p></div><div class="box"><div class="l">ACTION</div><p>OTT 멤버십 상태에 따른 구매·구독 종료 흐름을 검증하고, 해지 후 첫 회차 상품을 반복 구매할 수 있는 문제를 제기했습니다.</p></div><div class="box result"><div class="l">RESULT</div><p>모집 정원과 실제 출고 수량이 달라지는 사례를 정리해 재구매 제한·정원 반환 정책 보완에 참여하고, 결정된 내용을 티켓에 반영했습니다.</p></div></div>
+<div class="par"><div class="box problem"><div class="l">PROBLEM</div><p>OTT 멤버십과 굿즈 정기구독을 처음 결합한 파일럿 상품이었습니다. 출시일이 확정된 촉박한 일정 속에서 일부 정책과 처리 기준이 명확하지 않은 상태로 검수를 진행했습니다.</p></div><div class="box"><div class="l">ACTION</div><p>첫 상품 수령 후 해지와 재구매를 이어서 검증했습니다. 이때 모집 정원과 실제 출고 수량이 달라질 수 있는 상황을 구체적인 구독자 사례로 정리해 기획 및 개발과 처리 기준을 논의했습니다.</p></div><div class="box result"><div class="l">RESULT</div><p>논의에서 합의한 재구매 제한과 구독 자리 미반환 정책을 티켓에 반영했습니다. 해지 이후에도 주문과 모집 정원을 함께 판단할 수 있도록 검수 기준을 정리했습니다.</p></div></div>
 </article>
-<details class="more-case" id="case-account"><summary><div><h3>계정·인증 검증</h3><div class="meta">가입 · 로그인 · 탈퇴 · 계정 접근 복구</div></div><span class="role-badge">Account QA</span></summary><article class="case"><div class="par"><div class="box problem"><div class="l">PROBLEM</div><p>가입 중단이나 계정 상태에 따라 사용자가 다시 계정에 접근할 수 있는지 확인이 필요했습니다.</p></div><div class="box"><div class="l">ACTION</div><p>계정 상태와 가입·로그인 방식을 조합해 가입·탈퇴·접근 복구 흐름을 검증했습니다.</p></div><div class="box result"><div class="l">RESULT</div><p>시나리오별 화면 흐름과 API 응답을 정리해 계정 검수 기준으로 삼았습니다.</p></div></div></article></details>
 <details class="more-case" id="case-membership">
 <summary>
 <div>
@@ -3146,8 +3176,8 @@
 </div>
 <div class="par">
 <div class="box problem"><div class="l">PROBLEM</div><p>Firebase에서는 QA가 원하는 실험군을 재현하기 어려웠습니다.</p></div>
-<div class="box"><div class="l">ACTION</div><p>서버에서 테스트 계정을 특정 그룹으로 제어하는 구조를 제안하고 실험군 분배·강제 할당·데이터 오염 여부를 검증했습니다.</p></div>
-<div class="box result"><div class="l">RESULT</div><p>실험군 재현성을 높이고 무료체험·권한·동시재생 같은 경계 조건을 설계 단계부터 검증할 수 있게 했습니다.</p></div>
+<div class="box"><div class="l">ACTION</div><p>서버에서 테스트 계정을 특정 실험군으로 지정하는 구조를 제안하고, 실험군 배정과 강제 할당이 의도대로 동작하는지 확인했습니다.</p></div>
+<div class="box result"><div class="l">RESULT</div><p>실험군 재현성을 높이고 무료체험과 이용 권한, 동시재생의 경계 조건을 설계 단계부터 검증할 수 있게 했습니다.</p></div>
 </div>
 </article>
 </details>
@@ -3170,46 +3200,13 @@
 <span class="role-badge">Partnership QA</span>
 </div>
 <p class="case-lead">
-                    두 서비스에 나뉜 멤버십 권한·동시재생·정산 상태를 하나의 사용자 흐름으로 검증했습니다.
+                    두 서비스에 나뉜 멤버십 권한과 동시재생, 정산 상태를 하나의 사용자 흐름으로 검증했습니다.
                   </p>
 <div class="par">
 <div class="box problem"><div class="l">PROBLEM</div><p>문서만으로 정상 동작을 판단하기 어려운 응답과 정책 차이가 있었습니다.</p></div>
-<div class="box"><div class="l">ACTION</div><p>실제 API 응답과 화면을 대조해 에러 조건을 Reverse Spec으로 정리하고 권한·동시재생·정산 경계를 분리했습니다.</p></div>
+<div class="box"><div class="l">ACTION</div><p>실제 API 응답과 화면을 대조해 문서에 없던 오류 조건을 정리하고, 이용 권한과 동시재생 제한, 정산을 각각 검증했습니다.</p></div>
 <div class="box result"><div class="l">RESULT</div><p>문서에 없던 조건까지 QA 판정 기준으로 남겨 제휴 환경의 회귀 기준을 만들었습니다.</p></div>
 </div>
-</article>
-</details>
-<details class="more-case" id="case-live">
-<summary>
-<div>
-<h3>Live / Player</h3>
-<div class="meta">EPG · Player · Chromecast · 시간 경계 · 등급 재체크</div>
-</div>
-<span class="role-badge">Live QA</span>
-</summary>
-<article class="case">
-<div class="case-title">
-<div>
-<h3>Live / Player</h3>
-<div class="meta">EPG · Player · Chromecast · 시간 경계 · 등급 재체크</div>
-</div>
-<span class="role-badge">Live QA</span>
-</div>
-<div class="par">
-<div class="box problem">
-<div class="l">PROBLEM</div>
-<p>편성표·플레이어·시간 경계가 동시에 바뀌어 기능 단위 테스트만으로는 상태 전이를 놓치기 쉬웠습니다.</p>
-</div>
-<div class="box">
-<div class="l">ACTION</div>
-<p>프로그램 전환 시점을 기준으로 EPG · 재생 · 연령 등급 · 프로그레스가 함께 갱신되는 E2E 흐름을 설계했습니다.</p>
-</div>
-<div class="box result">
-<div class="l">RESULT</div>
-<p>Live 검증을 시간 경계 중심의 공통 시나리오로 정리해 반복 회귀 기준으로 사용했습니다.</p>
-</div>
-</div>
-
 </article>
 </details>
 <details class="more-case" id="case-tv">
@@ -3258,42 +3255,9 @@
 <div class="wf"><b>CS</b><span>고객사</span><em>취소 · 반품 정합성</em></div>
 </div>
 <p class="wms-map-note">
-                      3PL/1PL 물류사와 셀러 유형을 조합해 7개 업무 시나리오를 구성하고, 마스터·물류사·고객사 권한별 기능과
+                      물류사와 셀러 유형별로 7개 업무 시나리오를 구성하고, 마스터와 물류사, 고객사별 기능과
                       데이터 흐름을 교차 검증했습니다.
                     </p>
-</div>
-<!-- ② 어떤 순서로 좁혀 갔는가 -->
-<div class="stages">
-<div class="stages-head">
-<strong>검증 단계</strong>
-<span>7 Business Scenarios · 533+ TC · 418 Defects</span>
-</div>
-<ol class="stage-list">
-<li>
-<b>1차 단위테스트</b>
-<p>TC 기반으로 메뉴별 기능을 검증했습니다.</p>
-</li>
-<li>
-<b>권한별 탐색 테스트</b>
-<p>사이드 이펙트를 고려해 권한별 전체 메뉴를 탐색 테스트로 검증했습니다. 사전에 정의한 TC 밖의 결함도 이 과정에서 다수 발견했습니다.</p>
-</li>
-<li>
-<b>시나리오 테스트</b>
-<p>셀러 유형별 업무 흐름을 End-to-End로 이었습니다.</p>
-</li>
-<li>
-<b>추가 개발 메뉴 테스트</b>
-<p>리뉴얼과 함께 신규 개발된 재고 관리 메뉴를 별도 범위로 검증했습니다.</p>
-</li>
-<li>
-<b>운송장 출력 전수검사</b>
-<p>택배사별 출력 규격을 전수 검증했습니다.</p>
-</li>
-<li>
-<b>자동화 검수 모니터링</b>
-<p>자동화 검수 결과의 에러 로그를 모니터링하고 이슈를 보고했습니다.</p>
-</li>
-</ol>
 </div>
 <!-- ③ 왜 거길 봤는가 — 세 사례 모두 정책 개선으로 끝난다 -->
 <div class="blk-head">
@@ -3311,7 +3275,7 @@
 <div class="sf">
 <b>연결된 상태를 확인합니다</b>
 <p>
-                        개별 화면의 정상 동작만 보지 않고 주문·택배 등 연동된 정보까지 함께 검증했습니다. 그 과정에서
+                        개별 화면과 주문, 택배의 연동 정보를 함께 검증했습니다. 그 과정에서
                         간헐적으로 접수가 실패해도 <b>‘접수 요청’ 상태에 그대로 머무는 것</b>을 발견해, 별도 실패 상태값 도입을
                         제안하고 고객 이관 테스트 체크리스트에 반영했습니다.
                       </p>
@@ -3352,19 +3316,13 @@
                         시민이 질문하면 유사 민원을 찾아 답변하는 챗봇이었습니다. 요청 하나가 수집·검색·DB를
                         모두 거치는 구조라, <b>JMeter로 25만 건을 태워 응답 분포</b>를 확인했습니다.
                       </p>
+<p class="ax-stat">250,000 requests · 평균 41ms · 최대 14.4s · 오류율 0%</p>
 <figure class="ax-fig">
 <a href="https://duo2208.github.io/resume/qa-portfolio/assets/yongin-integration.png" rel="noopener" target="_blank">
 <img alt="챗봇 데이터 파이프라인 구성 — 챗봇, Node.js, Elasticsearch, DB 프로시저를 잇는 NiFi 프로세서 흐름" onerror="this.style.display='none'; this.closest('a').nextElementSibling.style.display='block'" src="https://duo2208.github.io/resume/qa-portfolio/assets/yongin-integration.png"/>
 </a>
 <div class="ax-ph">assets/yongin-integration.png</div>
 </figure>
-<figure class="ax-fig">
-<a href="https://duo2208.github.io/resume/qa-portfolio/assets/yongin-loadtest.png" rel="noopener" target="_blank">
-<img alt="JMeter Summary Report — 250,000건 요청 성능 테스트 결과" onerror="this.style.display='none'; this.closest('a').nextElementSibling.style.display='block'" src="https://duo2208.github.io/resume/qa-portfolio/assets/yongin-loadtest.png"/>
-</a>
-<div class="ax-ph">assets/yongin-loadtest.png</div>
-</figure>
-<p class="ax-stat">250,000 requests · 평균 41ms · 최대 14.4s · 오류율 0%</p>
 </section>
 <section class="ax">
 <header class="ax-h">
