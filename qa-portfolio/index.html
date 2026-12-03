@@ -2876,7 +2876,18 @@
   #automation .dd-ops-note, #automation .dd-why li { font-size: 8.5pt; line-height: 1.5; }
   #automation .dd-metrics { margin-top: 2mm; padding-top: 2mm; }
 }
-@media screen { #process .pipe-row + .pipe-row { padding-top: 32px; } }
+@media screen {
+  #process .pipe-row + .pipe-row { padding-top: 32px; }
+  .account-prep { margin-top: 12px; gap: 24px; padding-left: 29px; }
+  .account-prep h4 { margin-bottom: 12px; }
+  .account-prep .pipe-desc { margin: 12px 0 0; line-height: inherit; }
+  .account-prep .mcp-terminal { margin-top: 12px; margin-bottom: 12px; }
+  .design-handoff { margin-top: 12px; margin-left: 29px; }
+}
+@media screen and (max-width: 760px) {
+  .account-prep { padding-left: 0; }
+  .design-handoff { margin-left: 0; }
+}
 </style></head>
 <body>
 <!-- ===== 상단 고정 네비게이션 ===== -->
