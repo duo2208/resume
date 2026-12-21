@@ -3056,9 +3056,10 @@
 <div class="dd-head">
 <div class="dd-main">
 <div class="dd-top">
-<div class="dd-eyebrow">테스트 실행을 구조화</div>
+<div class="dd-eyebrow">라프텔 OTT</div>
 </div>
-<div class="dd-title">웹 E2E 자동화 구축·운영</div><p class="dd-desc">사람이 반복하던 핵심 회귀를 코드로 옮기고, 실결제와 DRM까지 포함한 E2E를 운영하고 있습니다.</p>
+<div class="dd-title">웹 E2E 자동화 구축·운영</div>
+<p class="dd-desc">웹 통합 테스트에서는 핵심 기능을 빠르게 확인하고, 배포 후에는 업무 시간 밖에도 서비스 이상을 감지할 수 있도록 실행 목적에 따라 검증 범위를 나눴습니다.</p>
 <div class="dd-stack">
 <span>Playwright</span><span>pytest</span><span>GitHub Actions</span><span>Self-hosted Runner</span><span>Storage State</span><span>CDP</span>
 </div>
@@ -3067,39 +3068,27 @@
 <a class="dd-btn primary" href="https://duo2208.github.io/resume/allure/trends.html" rel="noopener" target="_blank">Allure 데모 보기 →</a>
 <a class="dd-btn" href="https://blog.laftel.net/post/58" rel="noopener" target="_blank">구축 과정 보기 →</a>
 </div>
-</div><div class="dd-ops">
-<table class="lanes">
-<caption class="dd-why-title">2026.04.30–10.06 실행 유형별 운영 기록</caption>
-<thead><tr><th>실행 유형</th><th>횟수</th><th>검증 목적</th></tr></thead>
-<tbody>
-<tr><td>Heartbeat Smoke</td><td>1,054회</td><td>2시간 간격 스모크. 결제·DRM 제외, 리포팅 미적재, 상태 전이 시에만 알림</td></tr>
-<tr><td>정기 회귀 (schedule)</td><td>272회</td><td>전수 회귀</td></tr>
-<tr><td>수동 디스패치</td><td>172회</td><td>서버 정기 배포·스쿼드 배포 검증에 활용</td></tr>
-<tr><td>PR Gate</td><td>42회</td><td>서버 정기 배포·스쿼드 배포 검증에 활용</td></tr>
-</tbody>
-</table>
-<p class="dd-ops-note">자동화한 시나리오는 매번 같은 경로를 따라가므로 그 밖의 문제를 발견하기는 어렵습니다. 같은 경로를 반복해서 확인한 덕분에 배포 직후에는 드러나지 않았던 문제도 살펴볼 수 있었습니다. 2026년 7월에는 배포 후 시간이 지나 라이브 페이지와 이벤트 페이지에 장애가 발생했고, 운영 E2E에서도 이상이 나타났습니다. 후속 조사에서 운영 환경 설정이 원인임을 확인했습니다. 재배포 전에는 QA 환경에서 부하 테스트를 실행해 이상 응답이 있는지 점검했습니다.</p>
-<p class="dd-ops-note">
-<b>다음 과제는 배포 절차에 정착시키는 것입니다.</b>
-                팀 피드백에서는 QA 중심의 사용을 넘어 각 팀이 결과를 활용하고, 배포 진행 판단에 연결할 필요가 제기되었습니다.
-                웹 E2E의 검증 범위와 앱 배포 검증을 구분하고, 앱 자동화의 구축·안정화와 함께 도입 범위를 넓히는 과제가 남아 있습니다.
-              </p>
-</div><div class="dd-ops" id="automation-reuse"><div class="dd-why-title">다른 도메인의 자동화 구축 기반으로 재사용</div><p class="dd-ops-note">직접 구축한 OTT 웹 E2E의 테스트 구조와 공통 유틸이 스토어 스쿼드의 자동화 초기 기반으로 재사용됐습니다. 이후 스토어 담당자들이 커머스 도메인에 맞게 API 테스트와 실행·CI 기능을 추가하며 확장했습니다.</p></div>
+</div>
+<div class="dd-metrics">
+<div><b>120개</b><span>웹 E2E 자동화 테스트 케이스</span></div>
+<div><b>약 5분</b><span>웹 통합 테스트 시 핵심 기능 검수 시간</span></div>
+</div>
 <div class="dd-why">
-<div class="dd-why-title">왜 이렇게 설계했나</div>
+<div class="dd-why-title">검증 범위와 실행 방식</div>
 <ul>
-<li><b>Self-hosted Runner</b> 사내 네트워크에서 실결제와 DRM 콘텐츠 재생을 정기 회귀 테스트로 검증합니다</li>
-<li><b>실패 원인 분류</b>Product · Environment · Flaky를 구분해 자동화 실패를 곧바로 제품 결함으로 판단하지 않도록 했습니다</li>
-<li><b>TC 동기화</b>테스트 코드 수정 후 동기화 도구로 케이스 문서를 갱신해, 코드와 문서를 따로 수정하는 부담과 불일치를 줄였습니다</li>
+<li><b>웹 통합 테스트</b>핵심 기능을 점검할 때는 Playwright의 Storage State로 로그인 상태를 재사용하고 여러 테스트를 병렬로 실행했습니다.</li>
+<li><b>정기 회귀 테스트</b>사내 네트워크에 GitHub Actions 실행 환경을 구축해 실결제, DRM 콘텐츠 재생, 멤버십별 이용 권한까지 검증했습니다.</li>
+<li><b>운영 환경 점검</b>실결제와 DRM을 제외한 주요 기능을 2시간마다 확인하고, 상태가 바뀔 때만 담당자에게 알림을 보냈습니다.</li>
 </ul>
 </div>
-<!-- 배포 검증 사례와 실행 유형별 운영 기록 -->
-
-<div class="dd-metrics">
-<div><b>120개</b><span>자동화 TC · 실결제 · DRM 포함</span></div>
-<div><b>상시 운영</b><span>정기 회귀 · Smoke · 실행 상태 감시</span></div>
-<!-- 기존 수치: 약 70%↓. 이력서의 30분 → 5분과 측정 조건 확인 후 복원. -->
-<div><b>담당자 알림</b><span>실패 추이 · 실행별 리포트 연결</span></div>
+<div class="dd-ops">
+<div class="dd-why-title">배포 후 발생한 라이브·이벤트 페이지 접근 오류</div>
+<p class="dd-ops-note">2026년 7월, 배포 직후에는 정상적으로 열리던 라이브·이벤트 페이지에서 몇 시간 뒤 접근 오류가 발생했습니다. 운영 E2E 결과에서 테스트 자체가 불안정해 실패한 항목과 실제 페이지 오류를 구분해 개발팀에 공유했습니다. 후속 조사에서 운영 환경 설정 문제가 확인됐고, 재배포 전에는 QA 환경에서 부하 테스트로 이상 응답 여부를 점검했습니다.</p>
+</div>
+<div class="dd-ops" id="automation-reuse">
+<div class="dd-why-title">스토어 스쿼드에서 재사용한 테스트 구조와 도구</div>
+<p class="dd-ops-note">테스트 코드를 수정하면 케이스 문서도 갱신할 수 있도록 동기화 도구를 만들었습니다. 스토어 스쿼드는 OTT 웹 테스트 구조와 문서 동기화·리포트 생성 도구를 바탕으로 커머스 API 테스트와 CI 기능을 추가했습니다.</p>
+<p class="dd-ops-note">웹 자동화 결과는 QA가 주로 활용했습니다. 각 팀이 배포 여부를 판단할 때 결과를 어떻게 활용할지 정하고, 앱 검증 범위를 넓히는 과제가 남았습니다.</p>
 </div>
 </div>
 </div>
@@ -3152,23 +3141,23 @@
 </div>
 <span class="role-badge">Technical QA</span>
 </summary>
-<article class="case"><div class="side-finds commerce-cards"><div class="sf"><b>RN 전환 — 기존 동작과 데이터가 유지되는지 검증</b><p class="investigation-question"><strong>기능은 그대로인데 구현이 바뀌는 리빌드에서, QA는 무엇을 확인해야 할까?</strong></p><ul><li>상용 버전의 프로필 이미지 목록과 API 요청을 대조해 조회 개수 파라미터 누락을 확인했습니다.</li><li>네트워크 단절과 복구 문제는 상용에서도 재현해 RN 전환 이슈와 구분했습니다.</li><li>삭제와 로그아웃이 동작하지 않는 문제를 공통 모달 문제로 묶고, 개발자와 수정 범위를 확인해 관련 검수를 수정 후 빌드로 조정했습니다.</li></ul></div><div class="sf" id="case-technical"><b>기기 성능 — 재현 조건과 지표로 원인 추적</b><p class="investigation-question">배포 일정이 촉박할 때, 우선순위가 낮은 성능 문제의 개선 필요성을 어떻게 설득할까?</p><ul><li>우선순위가 낮았던 스크롤 지연과 발열 문제를 개선 과제로 논의할 수 있도록, 기기별 재현 조건과 성능 지표를 수집했습니다.</li><li>60Hz와 120Hz 기기의 동작을 비교하고 gfxinfo, Janky Frames, Pipeline 지표를 분석해 GPU 병목 가능성을 배제하고, 이미지 반복 재디코드로 원인을 좁혔습니다.</li><li>분석 근거를 개발팀에 전달하고, 수정 전후 동일 조건에서 스크롤 지연과 발열의 개선 여부를 검증했습니다.</li></ul></div></div></article>
+<article class="case"><div class="side-finds commerce-cards"><div class="sf"><b>RN 전환 — 공통 모달 결함과 검수 시작 시점</b><p class="investigation-question"><strong>다른 검수자도 지금 이 빌드로 검수를 시작할 수 있을까?</strong></p><ul><li>상용 버전의 프로필 이미지 목록과 API 요청을 대조해 조회 개수 파라미터 누락을 확인했습니다.</li><li>네트워크 단절과 복구 문제는 상용에서도 재현해 RN 전환 이슈와 구분했습니다.</li><li>공통 모달 결함이 삭제, 로그아웃 등 여러 기능에 영향을 미치는 것을 확인하고, 불필요한 재검수를 줄이기 위해 수정 빌드 배포 이후에 전체 검수를 시작하도록 제안했습니다.</li></ul></div><div class="sf" id="case-technical"><b>기기 성능 — 재현 조건과 지표로 원인 추적</b><p class="investigation-question">배포 일정이 촉박할 때, 우선순위가 낮은 성능 문제의 개선 필요성을 어떻게 설득할까?</p><ul><li>우선순위가 낮았던 스크롤 지연과 발열 문제를 개선 과제로 논의할 수 있도록, 기기별 재현 조건과 성능 지표를 수집했습니다.</li><li>60Hz와 120Hz 기기의 동작을 비교하고 gfxinfo, Janky Frames, Pipeline 지표를 분석해 GPU 병목 가능성을 배제하고, 이미지 반복 재디코드로 원인을 좁혔습니다.</li><li>분석 근거를 개발팀에 전달하고, 수정 전후 동일 조건에서 스크롤 지연과 발열의 개선 여부를 검증했습니다.</li></ul></div></div></article>
 </details>
 <article class="case" id="case-commerce">
 <div class="case-title">
 <div>
-<h3>덕키박스 — OTT·커머스 첫 결합 상품</h3>
+<h3>덕키박스 — 구독 해지 후 모집 정원을 다시 채워도 될까?</h3>
 <div class="meta">OTT 멤버십 연계 · 굿즈 정기구독 · 해지·재구매 정책</div>
 </div>
 <span class="role-badge">Commerce QA</span>
 </div>
-<div class="par"><div class="box problem"><div class="l">PROBLEM</div><p>OTT 멤버십과 굿즈 정기구독을 처음 결합한 파일럿 상품이었습니다. 출시일이 확정된 촉박한 일정 속에서 일부 정책과 처리 기준이 명확하지 않은 상태로 검수를 진행했습니다.</p></div><div class="box"><div class="l">ACTION</div><p>첫 상품 수령 후 해지와 재구매를 이어서 검증했습니다. 이때 모집 정원과 실제 출고 수량이 달라질 수 있는 상황을 구체적인 구독자 사례로 정리해 기획 및 개발과 처리 기준을 논의했습니다.</p></div><div class="box result"><div class="l">RESULT</div><p>논의에서 합의한 재구매 제한과 구독 자리 미반환 정책을 티켓에 반영했습니다. 해지 이후에도 주문과 모집 정원을 함께 판단할 수 있도록 검수 기준을 정리했습니다.</p></div></div>
+<div class="par"><div class="box problem"><div class="l">PROBLEM</div><p>출시일은 정해졌지만 첫 상품을 받은 구독자가 해지하면 그 자리에 새 구독자를 받아도 되는지, 기존 구독자가 다시 구매할 수 있는지는 정해지지 않았습니다.</p></div><div class="box"><div class="l">ACTION</div><p>첫 상품 수령부터 해지와 재구매까지 검증했습니다. 이미 출고한 주문이 있는데도 빈자리를 다시 채우면 모집 정원과 출고 수량이 어긋날 수 있어, 기획·개발팀에 사례를 공유하고 출시 전 수정을 제안했습니다.</p></div><div class="box result"><div class="l">RESULT</div><p>기획·개발팀과 첫 상품 수령 후 해지한 경우 재구매를 제한하고 해당 자리를 다시 모집하지 않기로 합의했습니다. 이 기준을 티켓에 기록하고 주문 내역과 모집 가능 인원을 함께 확인하도록 검수 기준을 정리했습니다.</p></div></div>
 </article>
 <details class="more-case" id="case-membership">
 <summary>
 <div>
-<h3>A/B Experiment</h3>
-<div class="meta">실험군 분배 · 테스트 계정 제어 · 데이터 오염 검증</div>
+<h3>A/B 실험 — 원하는 실험군을 반복해서 검증하는 방법</h3>
+<div class="meta">테스트 계정별 실험군 지정 · 멤버십 정책 검증</div>
 </div>
 <span class="role-badge">Experiment QA</span>
 </summary>
@@ -3181,9 +3170,9 @@
 <span class="role-badge">Experiment QA</span>
 </div>
 <div class="par">
-<div class="box problem"><div class="l">PROBLEM</div><p>Firebase에서는 QA가 원하는 실험군을 재현하기 어려웠습니다.</p></div>
-<div class="box"><div class="l">ACTION</div><p>서버에서 테스트 계정을 특정 실험군으로 지정하는 구조를 제안하고, 실험군 배정과 강제 할당이 의도대로 동작하는지 확인했습니다.</p></div>
-<div class="box result"><div class="l">RESULT</div><p>실험군 재현성을 높이고 무료체험과 이용 권한, 동시재생의 경계 조건을 설계 단계부터 검증할 수 있게 했습니다.</p></div>
+<div class="box problem"><div class="l">PROBLEM</div><p>Firebase의 실험군 배정에 맡기면 검수할 때마다 원하는 그룹의 멤버십 조건을 재현하기 어려웠습니다.</p></div>
+<div class="box"><div class="l">ACTION</div><p>서버에서 테스트 계정별로 실험군을 지정하는 방식을 제안했습니다. 기본 배정이 정상적으로 동작하는지, 그룹을 직접 지정하면 해당 조건이 적용되는지 각각 확인했습니다.</p></div>
+<div class="box result"><div class="l">RESULT</div><p>원하는 실험군을 다시 불러와 무료체험 대상 여부, 이용 권한, 동시 재생 제한이 달라지는 조건을 반복해서 검증할 수 있게 됐습니다.</p></div>
 </div>
 </article>
 </details>
