@@ -84,8 +84,8 @@
     .company-role .sep{white-space:nowrap}
     .company-period{font-size:13px;color:var(--muted);margin-top:5px}
     /* 회사 단위 도메인 메시지 — 개별 프로젝트가 어떤 영역의 일이었는지 먼저 규정한다 */
-    .company-domain{margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.02em;
-      color:#2f4a7a;border-top:1px solid var(--line);padding-top:9px}
+    .company-domain{margin-top:10px;font-size:13px;font-weight:400;font-style:italic;line-height:1.6;word-break:keep-all;letter-spacing:-.015em;
+      color:#566478;border-top:1px solid var(--line);padding-top:9px}
     .project{padding:0 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
     .project:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
     .project h3{font-size:22px;line-height:1.35;margin:0 0 7px;letter-spacing:-.025em}
@@ -294,6 +294,10 @@
   #experience .cap { break-inside: avoid; }
 }
 </style>
+<style>
+.company-domain .scale-source {display:inline-block;margin-top:3px;font-style:normal;color:#375374;line-height:1.55;letter-spacing:-.02em}
+.company-domain .scale-source:hover{text-decoration:underline}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#experience">본문으로 건너뛰기</a>
@@ -309,7 +313,8 @@
 </div>
 </header>
 <main class="page">
-<header class="hero" id="top"><div class="hero-main"><h1>이지민</h1><div class="hero-role"><div class="role">QA Engineer</div><div class="print-intro"><a href="https://duo2208.github.io/resume/resume/">웹 경력 기술서 보기 ↗</a> · duo2208.github.io/resume/resume/</div></div><p class="intro">개발자로 서비스를 만드는 일을 경험했고, QA가 되어서는 만들어진 서비스를 다양한 각도에서 들여다보고 있습니다.</p>
+<header class="hero" id="top"><div class="hero-main"><h1>이지민</h1><div class="hero-role"><div class="role">QA Engineer</div><div class="print-intro"><a href="https://duo2208.github.io/resume/resume/">웹 경력 기술서 보기 ↗</a> · duo2208.github.io/resume/resume/</div></div><p class="intro">웹 개발자로 커리어를 시작해 풀필먼트, 이커머스, OTT 도메인을 경험해 온 QA Engineer 이지민입니다.</p>
+<p class="intro">Playwright와 pytest로 E2E 테스트 환경을 구축하고 GitHub Actions로 회귀 테스트와 운영 환경 점검을 자동화할 수 있습니다. 개발 경험을 바탕으로 기능 변경에 따른 영향 범위를 파악하고, 요구사항에 드러나지 않은 예외 상황을 찾아내는 데 강점이 있습니다.</p>
 <p class="intro">오래 좋아해 온 콘텐츠를 다루는 라프텔에서 어느 정도 덕업일치를 이뤘습니다. 그곳에서 일하며 제가 좋아하는 게 하나 더 있다는 걸 알게 됐습니다. 새로운 서비스를 이해하고, 그 안에서 어떤 문제가 발생할 수 있을지 고민하는 일입니다.</p></div><div class="hero-side"><button class="resume-print-button" onclick="window.print()" type="button">PDF로 저장 / 인쇄</button></div></header><section id="engineering"><div class="section-title">Skills</div><dl class="skill-lines">
 <dt>테스트 자동화</dt><dd><span class="skill-badge">Python</span><span class="skill-badge">pytest</span><span class="skill-badge">Playwright</span><span class="skill-badge">Selenium</span><span class="skill-badge">GitHub Actions</span></dd>
 <dt>검수 및 분석</dt><dd><span class="skill-badge">JMeter</span><span class="skill-badge">Sentry</span><span class="skill-badge">Charles Proxy</span><span class="skill-badge">adb logcat</span><span class="skill-badge">Jira</span></dd>
@@ -321,7 +326,7 @@
 <div class="company-name">라프텔 (Laftel)</div>
 <div class="company-role"><span class="sep">프로덕트팀 ·</span> <span class="sep">QA Engineer</span></div>
 <div class="company-period">2025.04 — 2026.11</div>
-<div class="company-domain">OTT · Quality Engineering</div>
+<div class="company-domain">애니메이션 전문 OTT 플랫폼<br/><a class="scale-source" href="https://kind.krx.co.kr/external/2026/03/23/001092/20260323004950/11011.htm" target="_blank" rel="noopener" title="애니플러스 2025년 사업보고서, OTT 플랫폼 사업">국내 MAU 140만 명 ↗</a></div>
 </aside>
 <div>
 <p class="company-lede">3인 규모의 QA 조직에서 OTT와 커머스 서비스의 품질 관리를 담당했습니다. 신규 서비스의 기획 단계부터 참여해 정책이 불명확한 부분을 구체화하고, 사용자에게 미치는 영향을 바탕으로 검수 범위와 우선순위를 정했습니다. 반복 검수의 부담을 줄이기 위해 웹 E2E 자동화 환경을 직접 구축하고, AI 기반 테스트 설계 도구를 개발했습니다.</p>
@@ -344,7 +349,7 @@
 <div class="company-name">다우기술</div>
 <div class="company-role"><span class="sep">품질관리팀 ·</span> <span class="sep">QC 인턴</span></div>
 <div class="company-period">2024.10 — 2025.03</div>
-<div class="company-domain">Commerce · Fulfillment QC</div>
+<div class="company-domain">쇼핑몰 통합관리 서비스 사방넷<br/><a class="scale-source" href="https://www.daou.co.kr/ko/service/sabangnet" target="_blank" rel="noopener" title="다우기술 공식 사방넷 서비스 소개, 2025년 기준">고객사 7,000곳 ↗</a></div>
 </aside>
 <div>
 <p class="company-lede">사방넷의 Commerce API 연동과 풀필먼트 전 과정을 검증했습니다. 상품, 주문부터 입고, 재고, 출고, 배송 및 취소, 교환, 반품까지 데이터와 상태가 여러 시스템을 거쳐 일관되게 유지되는지를 중심으로 테스트했습니다.</p>
@@ -381,7 +386,7 @@
 <div class="company-name">아이브릭스</div>
 <div class="company-role"><span class="sep">지능정보개발팀 ·</span> <span class="sep">Software Engineer</span></div>
 <div class="company-period">2022.12 — 2024.06</div>
-<div class="company-domain">Web · API · Search · Data Pipeline</div>
+
 </aside>
 <div>
 <p class="company-lede">
